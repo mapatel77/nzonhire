@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Search, MapPin, SlidersHorizontal, X, ChevronRight, Grid, Map } from 'lucide-react';
+import { Search, MapPin, SlidersHorizontal, X, ChevronRight, Grid, Map as MapIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -91,6 +91,7 @@ function ListingsContent() {
   // Build and execute search query
   const fetchListings = useCallback(async () => {
     setLoading(true);
+    // Remove lister_profiles FK join to avoid PostgREST schema cache issue (PGRST200)
     let query = supabase
       .from('listings')
       .select(
@@ -98,14 +99,7 @@ function ListingsContent() {
         *,
         listing_media(listing_id, storage_path, sort_order),
         pricing_rules(listing_id, period, amount_cents),
-        categories:category_id(*),
-        lister_profiles!lister_profile_id(
-          user_id,
-          business_name,
-          avg_rating,
-          total_reviews,
-          users:user_id(full_name, avatar_url)
-        )
+        categories:category_id(*)
         `,
         { count: 'exact' },
       )
@@ -161,7 +155,18 @@ function ListingsContent() {
     const { data, error, count } = await query;
 
     if (!error && data) {
-      setListings(data as unknown as ListingWithDetails[]);
+      const raw = data as unknown as ListingWithDetails[];
+      // Batch-fetch lister profiles to avoid PostgREST FK join issues
+      const listerIds = [...new Set(raw.map(l => (l as any).lister_profile_id).filter(Boolean))];
+      if (listerIds.length > 0) {
+        const { data: listerData } = await supabase
+          .from('lister_profiles')
+          .select('id, user_id, business_name, avg_rating, total_reviews, users:user_id(full_name, avatar_url)')
+          .in('id', listerIds);
+        const listerMap = new Map((listerData ?? []).map((lp: any) => [lp.id, lp]));
+        raw.forEach(l => { (l as any).lister_profiles = listerMap.get((l as any).lister_profile_id) ?? undefined; });
+      }
+      setListings(raw);
       setTotal(count ?? 0);
       setPage(pageNum);
     }
@@ -265,7 +270,7 @@ function ListingsContent() {
             <div className="flex rounded-lg border border-slate-200 overflow-hidden">
               {[
                 { value: 'grid', icon: Grid },
-                { value: 'map', icon: Map },
+                { value: 'map', icon: MapIcon },
               ].map(({ value, icon: Icon }) => (
                 <button
                   key={value}
@@ -521,7 +526,7 @@ function ListingsContent() {
               /* Map View */
               <div className="rounded-xl border border-slate-200 overflow-hidden bg-white h-[600px] flex items-center justify-center">
                 <div className="text-center text-slate-400">
-                  <Map size={48} className="mx-auto mb-3 opacity-30" />
+                  <MapIcon size={48} className="mx-auto mb-3 opacity-30" />
                   <p className="text-sm">Map view uses Mapbox — add token to enable</p>
                 </div>
               </div>

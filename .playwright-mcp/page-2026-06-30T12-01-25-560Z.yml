@@ -1,0 +1,97 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "NZ OnHire" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: NZ
+          - generic [ref=e7]: OnHire
+        - generic [ref=e9]:
+          - img [ref=e10]
+          - searchbox "Search tools, services, venues..." [ref=e13]
+        - navigation [ref=e14]:
+          - link "Browse" [ref=e15] [cursor=pointer]:
+            - /url: /listings
+          - link "List Your Gear" [ref=e16] [cursor=pointer]:
+            - /url: /lister
+          - link "Sign In" [ref=e17] [cursor=pointer]:
+            - /url: /login
+            - button "Sign In" [ref=e18]
+          - link "Get Started" [ref=e19] [cursor=pointer]:
+            - /url: /signup
+            - button "Get Started" [ref=e20]
+    - main [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e25]:
+          - generic [ref=e26]:
+            - img [ref=e27]
+            - textbox "Search listings, services, venues..." [ref=e30]
+          - button "Filters" [ref=e31] [cursor=pointer]:
+            - img [ref=e32]
+            - text: Filters
+        - generic [ref=e35]:
+          - combobox [ref=e36]:
+            - option "Most Relevant" [selected]
+            - 'option "Price: Low to High"'
+            - 'option "Price: High to Low"'
+            - option "Top Rated"
+            - option "Newest First"
+          - generic [ref=e37]:
+            - button "grid view" [ref=e38] [cursor=pointer]:
+              - img [ref=e39]
+            - button "map view" [ref=e41] [cursor=pointer]:
+              - img [ref=e42]
+    - contentinfo [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - generic [ref=e106]: NZ
+              - generic [ref=e107]: OnHire
+            - paragraph [ref=e108]: Hire Anything, Anyone, Any Place in New Zealand.
+            - paragraph [ref=e109]: All prices in NZD (incl. GST)
+          - generic [ref=e110]:
+            - heading "Browse" [level=4] [ref=e111]
+            - list [ref=e112]:
+              - listitem [ref=e113]:
+                - link "All Listings" [ref=e114] [cursor=pointer]:
+                  - /url: /listings
+              - listitem [ref=e115]:
+                - link "Tools & Equipment" [ref=e116] [cursor=pointer]:
+                  - /url: /listings?category=tools-equipment
+              - listitem [ref=e117]:
+                - link "Venues & Spaces" [ref=e118] [cursor=pointer]:
+                  - /url: /listings?category=venues-spaces
+              - listitem [ref=e119]:
+                - link "Services" [ref=e120] [cursor=pointer]:
+                  - /url: /listings?category=services-professionals
+              - listitem [ref=e121]:
+                - link "Vehicles" [ref=e122] [cursor=pointer]:
+                  - /url: /listings?category=vehicles-transport
+          - generic [ref=e123]:
+            - heading "For Owners" [level=4] [ref=e124]
+            - list [ref=e125]:
+              - listitem [ref=e126]:
+                - link "List Your Gear" [ref=e127] [cursor=pointer]:
+                  - /url: /lister
+              - listitem [ref=e128]:
+                - link "Get Started" [ref=e129] [cursor=pointer]:
+                  - /url: /lister/onboarding
+              - listitem [ref=e130]:
+                - link "Earnings" [ref=e131] [cursor=pointer]:
+                  - /url: /lister/earnings
+          - generic [ref=e132]:
+            - heading "Legal" [level=4] [ref=e133]
+            - list [ref=e134]:
+              - listitem [ref=e135]:
+                - link "Privacy Policy" [ref=e136] [cursor=pointer]:
+                  - /url: /privacy
+              - listitem [ref=e137]:
+                - link "Terms of Service" [ref=e138] [cursor=pointer]:
+                  - /url: /terms
+        - generic [ref=e140]:
+          - paragraph [ref=e141]: © 2026 NZ OnHire. Operates in compliance with the Privacy Act 2020.
+          - paragraph [ref=e142]: Secure payments powered by Stripe · GST registered
+  - region "Notifications (F8)":
+    - list
+  - alert [ref=e143]

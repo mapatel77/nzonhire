@@ -15,6 +15,7 @@ type Availability = any;
 
 interface PricingWidgetProps {
   listingId: string;
+  listerProfileId?: string | null;
   pricingRules: PricingRule[];
   instantBook: boolean;
   depositAmount: number;
@@ -24,6 +25,7 @@ interface PricingWidgetProps {
 
 export function PricingWidget({
   listingId,
+  listerProfileId,
   pricingRules,
   instantBook,
   depositAmount,
@@ -94,6 +96,21 @@ export function PricingWidget({
     if (!user) {
       router.push(`/login?redirect=${encodeURIComponent(`/book/${listingId}`)}`);
       return;
+    }
+
+    // Prevent lister from booking their own listing
+    if (listerProfileId) {
+      const { data: userProfile } = await supabase
+        .from('lister_profiles')
+        .select('id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (userProfile?.id === listerProfileId) {
+        setError("You can't book your own listing.");
+        setLoading(false);
+        return;
+      }
     }
 
     setLoading(true);

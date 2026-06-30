@@ -22,9 +22,10 @@ const HIRE_TYPES = [
 
 const STEPS = [
   { id: 1, label: 'Basics' },
-  { id: 2, label: 'Pricing' },
-  { id: 3, label: 'Location' },
-  { id: 4, label: 'Rules & Publish' },
+  { id: 2, label: 'Photos' },
+  { id: 3, label: 'Pricing' },
+  { id: 4, label: 'Location' },
+  { id: 5, label: 'Rules & Publish' },
 ];
 
 interface FormData {
@@ -214,8 +215,8 @@ export default function NewListingPage() {
 
   const canProceed = () => {
     if (step === 1) return formData.title.length >= 3 && formData.description.length >= 10;
-    if (step === 2) return formData.daily_rate || formData.weekly_rate;
-    return true;
+    if (step === 3) return formData.daily_rate || formData.weekly_rate;
+    return true; // Photos step is optional
   };
 
   return (
@@ -330,8 +331,86 @@ export default function NewListingPage() {
           </div>
         )}
 
-        {/* --- Step 2: Pricing --- */}
+        {/* --- Step 2: Photos --- */}
         {step === 2 && (
+          <div className="space-y-6">
+            <Card>
+              <CardContent className="p-6 space-y-5">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <Label>Listing photos</Label>
+                    <span className="text-xs text-slate-400">{images.length}/10 photos</span>
+                  </div>
+                  <p className="text-sm text-slate-500 mb-3">
+                    Add up to 10 photos. The first image will be the cover photo.
+                  </p>
+
+                  {/* Upload drop zone */}
+                  <label
+                    className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed cursor-pointer transition-colors p-8 ${
+                      images.length >= 10
+                        ? 'border-slate-100 bg-slate-50 cursor-not-allowed'
+                        : 'border-slate-200 hover:border-brand-400 hover:bg-brand-50'
+                    }`}
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageUpload}
+                      disabled={images.length >= 10}
+                      className="sr-only"
+                    />
+                    <div className="text-4xl mb-2">📷</div>
+                    <p className="text-sm font-medium text-slate-700">
+                      {images.length >= 10 ? 'Maximum photos reached' : 'Click or drag to upload'}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-1">JPG, PNG, WebP up to 10MB each</p>
+                  </label>
+                </div>
+
+                {/* Image previews */}
+                {images.length > 0 && (
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                    {images.map((file, i) => (
+                      <div key={i} className="relative group">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`Preview ${i + 1}`}
+                          className={`w-full aspect-square object-cover rounded-lg ${
+                            i === 0 ? 'ring-2 ring-brand-500' : ''
+                          }`}
+                        />
+                        {i === 0 && (
+                          <span className="absolute top-1 left-1 rounded-full bg-brand-500 text-white text-xs px-1.5 py-0.5">
+                            Cover
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setImages((prev) => prev.filter((_, idx) => idx !== i))}
+                          className="absolute top-1 right-1 rounded-full bg-black/60 text-white p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500"
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {images.length === 0 && (
+                  <p className="text-sm text-slate-400 text-center py-2">
+                    No photos added yet — renters love seeing images before booking.
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* --- Step 3: Pricing --- */}
+        {step === 3 && (
           <div className="space-y-6">
             <Card>
               <CardContent className="p-6 space-y-5">
@@ -412,8 +491,8 @@ export default function NewListingPage() {
           </div>
         )}
 
-        {/* --- Step 3: Location --- */}
-        {step === 3 && (
+        {/* --- Step 4: Location --- */}
+        {step === 4 && (
           <div className="space-y-6">
             <Card>
               <CardContent className="p-6 space-y-5">
@@ -469,8 +548,8 @@ export default function NewListingPage() {
           </div>
         )}
 
-        {/* --- Step 4: Rules & Publish --- */}
-        {step === 4 && (
+        {/* --- Step 5: Rules & Publish --- */}
+        {step === 5 && (
           <div className="space-y-6">
             <Card>
               <CardContent className="p-6 space-y-5">

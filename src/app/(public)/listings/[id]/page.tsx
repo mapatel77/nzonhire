@@ -76,7 +76,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
         .from('listings')
         .select('*, categories:category_id(*), listing_media(*), pricing_rules(*)')
         .eq('id', id)
-        .single();
+        .maybeSingle();
 
       if (error || !data) {
         setError('Listing not found');
@@ -85,6 +85,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
       }
 
       setListing(data as unknown as ListingDetail);
+      setLoading(false);
 
       // Increment view count
       await supabase
@@ -93,12 +94,13 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
         .eq('id', id);
 
       // Fetch lister profile + user separately (avoids FK join that trips up PostgREST cache)
+      // Use .maybeSingle() instead of .single() to tolerate multiple rows (PGRST116-safe)
       if (data.lister_profile_id) {
         const { data: listerData } = await supabase
           .from('lister_profiles')
           .select('user_id, business_name, bio, response_rate, avg_rating, total_reviews, stripe_account_status, created_at, users:user_id(id, full_name, avatar_url, email)')
           .eq('id', data.lister_profile_id)
-          .single();
+          .maybeSingle();
 
         if (listerData) {
           setListing(prev => prev ? { ...prev, lister_profiles: listerData as any } : prev);
@@ -488,6 +490,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
             <div className="sticky top-28">
               <PricingWidget
                 listingId={id}
+                listerProfileId={listing.lister_profile_id}
                 pricingRules={pricingRules}
                 instantBook={listing.instant_book}
                 depositAmount={listing.deposit_amount_cents}

@@ -63,11 +63,12 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
 
     (async () => {
       // Load category
+      // Use .maybeSingle() to avoid 406 if schema cache causes duplicates (PGRST116-safe)
       const { data: catData } = await supabase
         .from('categories')
         .select('*')
         .eq('slug', slug)
-        .single();
+        .maybeSingle();
 
       if (!catData) {
         setLoading(false);

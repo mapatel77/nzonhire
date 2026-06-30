@@ -1,0 +1,77 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "NZ OnHire" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: NZ
+          - generic [ref=e7]: OnHire
+        - generic [ref=e9]:
+          - img [ref=e10]
+          - searchbox "Search tools, services, venues..." [ref=e13]
+        - navigation [ref=e14]:
+          - link "Browse" [ref=e15] [cursor=pointer]:
+            - /url: /listings
+          - link "List Your Gear" [ref=e16] [cursor=pointer]:
+            - /url: /lister
+          - link "Sign In" [ref=e17] [cursor=pointer]:
+            - /url: /login
+            - button "Sign In" [ref=e18]
+          - link "Get Started" [ref=e19] [cursor=pointer]:
+            - /url: /signup
+            - button "Get Started" [ref=e20]
+    - main [ref=e21]
+    - contentinfo [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]: NZ
+              - generic [ref=e40]: OnHire
+            - paragraph [ref=e41]: Hire Anything, Anyone, Any Place in New Zealand.
+            - paragraph [ref=e42]: All prices in NZD (incl. GST)
+          - generic [ref=e43]:
+            - heading "Browse" [level=4] [ref=e44]
+            - list [ref=e45]:
+              - listitem [ref=e46]:
+                - link "All Listings" [ref=e47] [cursor=pointer]:
+                  - /url: /listings
+              - listitem [ref=e48]:
+                - link "Tools & Equipment" [ref=e49] [cursor=pointer]:
+                  - /url: /listings?category=tools-equipment
+              - listitem [ref=e50]:
+                - link "Venues & Spaces" [ref=e51] [cursor=pointer]:
+                  - /url: /listings?category=venues-spaces
+              - listitem [ref=e52]:
+                - link "Services" [ref=e53] [cursor=pointer]:
+                  - /url: /listings?category=services-professionals
+              - listitem [ref=e54]:
+                - link "Vehicles" [ref=e55] [cursor=pointer]:
+                  - /url: /listings?category=vehicles-transport
+          - generic [ref=e56]:
+            - heading "For Owners" [level=4] [ref=e57]
+            - list [ref=e58]:
+              - listitem [ref=e59]:
+                - link "List Your Gear" [ref=e60] [cursor=pointer]:
+                  - /url: /lister
+              - listitem [ref=e61]:
+                - link "Get Started" [ref=e62] [cursor=pointer]:
+                  - /url: /lister/onboarding
+              - listitem [ref=e63]:
+                - link "Earnings" [ref=e64] [cursor=pointer]:
+                  - /url: /lister/earnings
+          - generic [ref=e65]:
+            - heading "Legal" [level=4] [ref=e66]
+            - list [ref=e67]:
+              - listitem [ref=e68]:
+                - link "Privacy Policy" [ref=e69] [cursor=pointer]:
+                  - /url: /privacy
+              - listitem [ref=e70]:
+                - link "Terms of Service" [ref=e71] [cursor=pointer]:
+                  - /url: /terms
+        - generic [ref=e73]:
+          - paragraph [ref=e74]: © 2026 NZ OnHire. Operates in compliance with the Privacy Act 2020.
+          - paragraph [ref=e75]: Secure payments powered by Stripe · GST registered
+  - region "Notifications (F8)":
+    - list
+  - alert [ref=e76]
