@@ -39,8 +39,7 @@ export function Header() {
   const handleSignOut = async () => {
     setSigningOut(true);
     await supabase.auth.signOut();
-    router.push('/');
-    router.refresh();
+    window.location.href = '/';
   };
 
   const navLinks = [

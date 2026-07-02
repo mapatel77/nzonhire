@@ -238,7 +238,7 @@ function ListingsContent() {
 
       <div className="container-wide py-6">
         {/* Breadcrumb & Header */}
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {searchParams.get('q') && (
               <p className="text-sm text-slate-500">
@@ -253,7 +253,7 @@ function ListingsContent() {
           </div>
 
           {/* Sort + View controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <select
               value={sortBy}
               onChange={(e) => {
@@ -267,7 +267,8 @@ function ListingsContent() {
               ))}
             </select>
 
-            <div className="flex rounded-lg border border-slate-200 overflow-hidden">
+            {/* View toggle — hidden on mobile */}
+            <div className="hidden sm:flex rounded-lg border border-slate-200 overflow-hidden">
               {[
                 { value: 'grid', icon: Grid },
                 { value: 'map', icon: MapIcon },
@@ -289,11 +290,11 @@ function ListingsContent() {
           </div>
         </div>
 
-        <div className="flex gap-6">
-          {/* Sidebar filters */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-6">
+          {/* Sidebar filters — full width on mobile, 64 on desktop */}
           {filtersOpen && (
-            <aside className="w-64 shrink-0">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sticky top-36">
+            <aside className="w-full lg:w-64 lg:shrink-0">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-36">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-slate-900">Filters</h3>
                   <button

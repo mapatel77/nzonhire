@@ -5,7 +5,7 @@ import { Heart, Star, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
 import { supabase } from '@/lib/supabase/client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { formatNzd } from '@/lib/utils/currency';
 
 interface ListingCardProps {
@@ -40,6 +40,21 @@ export function ListingCard({ listing }: ListingCardProps) {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
 
+  // Load saved status on mount
+  useEffect(() => {
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data } = await supabase
+        .from('saved_listings')
+        .select('listing_id')
+        .eq('user_id', user.id)
+        .eq('listing_id', listing.id)
+        .maybeSingle();
+      setSaved(!!data);
+    })();
+  }, [listing.id]);
+
   // Get primary image
   const media = listing.listing_media
     ?.sort((a, b) => a.sort_order - b.sort_order)
@@ -65,11 +80,18 @@ export function ListingCard({ listing }: ListingCardProps) {
   const toggleSaved = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      // Redirect to login — can't save if not authenticated
+      return;
+    }
+
     setSaving(true);
     if (!saved) {
-      await supabase.from('saved_listings').insert({ listing_id: listing.id });
+      await supabase.from('saved_listings').insert({ user_id: user.id, listing_id: listing.id });
     } else {
-      await supabase.from('saved_listings').delete().eq('listing_id', listing.id);
+      await supabase.from('saved_listings').delete().eq('user_id', user.id).eq('listing_id', listing.id);
     }
     setSaved(!saved);
     setSaving(false);

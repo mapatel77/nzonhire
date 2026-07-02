@@ -225,7 +225,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
 
       <div className="container-wide py-6">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-4">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 mb-4 sm:text-sm">
           <Link href="/" className="hover:text-brand-600">Home</Link>
           <span>/</span>
           <Link href="/listings" className="hover:text-brand-600">Listings</Link>
@@ -244,7 +244,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
           <span className="text-slate-700 truncate max-w-xs">{listing.title}</span>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-6 lg:gap-8 lg:grid-cols-3">
           {/* Left Column — Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Gallery */}
@@ -304,7 +304,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
                       {listing.hire_type.charAt(0).toUpperCase() + listing.hire_type.slice(1)}
                     </Badge>
                   </div>
-                  <h1 className="text-2xl font-bold text-slate-900 lg:text-3xl">{listing.title}</h1>
+                  <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{listing.title}</h1>
                   {(listing.location_suburb || listing.location_city) && (
                     <p className="mt-2 flex items-center gap-1.5 text-slate-600">
                       <MapPin size={15} />

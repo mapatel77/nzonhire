@@ -22,7 +22,7 @@ import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface NavItem {
   label: string;
@@ -49,17 +49,35 @@ interface DashboardSidebarProps {
   user?: { full_name?: string | null; email?: string } | null;
 }
 
-export function DashboardSidebar({ user }: DashboardSidebarProps) {
+export function DashboardSidebar({ user: userProp }: DashboardSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [displayUser, setDisplayUser] = useState<{ full_name?: string | null; email?: string } | null>(null);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  useEffect(() => {
+    (async () => {
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      if (!authUser) return;
+      // Prefer prop, otherwise fetch full name from users table
+      if (userProp?.full_name) {
+        setDisplayUser({ full_name: userProp.full_name, email: userProp.email ?? authUser.email });
+        return;
+      }
+      const { data: profile } = await supabase
+        .from('users')
+        .select('full_name, email')
+        .eq('id', authUser.id)
+        .maybeSingle();
+      setDisplayUser({ full_name: profile?.full_name ?? null, email: profile?.email ?? authUser.email });
+    })();
+  }, [userProp]);
+
+  const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/') && pathname.length > href.length);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    router.push('/');
-    router.refresh();
+    window.location.href = '/';
   };
 
   const SidebarContent = () => (
@@ -132,11 +150,11 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
       <div className="border-t border-slate-200 p-4">
         <div className="mb-3 flex items-center gap-3">
           <Avatar className="h-9 w-9 bg-brand-100 text-brand-700 text-sm font-medium">
-            {user?.full_name?.charAt(0).toUpperCase() ?? 'U'}
+            {displayUser?.full_name?.charAt(0).toUpperCase() ?? displayUser?.email?.charAt(0).toUpperCase() ?? 'U'}
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="truncate text-sm font-medium text-slate-900">{user?.full_name ?? 'User'}</p>
-            <p className="truncate text-xs text-slate-500">{user?.email ?? ''}</p>
+            <p className="truncate text-sm font-medium text-slate-900">{displayUser?.full_name ?? displayUser?.email ?? 'User'}</p>
+            <p className="truncate text-xs text-slate-500">{displayUser?.email ?? ''}</p>
           </div>
         </div>
         <Button

@@ -160,7 +160,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
     <div className="min-h-screen bg-slate-50">
       {/* Category header */}
       <div className="bg-gradient-to-br from-brand-500 to-brand-700 text-white">
-        <div className="container-wide py-10">
+        <div className="container-wide py-6 sm:py-10">
           <button
             onClick={() => router.back()}
             className="mb-4 flex items-center gap-1 text-sm text-brand-100 hover:text-white transition-colors"
@@ -168,10 +168,10 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             <ChevronLeft size={16} />
             Back
           </button>
-          <div className="flex items-center gap-4">
-            <span className="text-5xl">{icon}</span>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-4">
+            <span className="text-4xl sm:text-5xl">{icon}</span>
             <div>
-              <h1 className="text-3xl font-bold">{category.name}</h1>
+              <h1 className="text-2xl font-bold sm:text-3xl">{category.name}</h1>
               <p className="mt-1 text-purple-300 text-sm">
                 {categoryListingCount} listing{categoryListingCount !== 1 ? 's' : ''} available
               </p>
@@ -211,9 +211,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </div>
         )}
 
-        <div className="flex gap-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-6">
           {/* Region filter */}
-          <aside className="w-48 shrink-0">
+          <aside className="w-full lg:w-48 lg:shrink-0">
             <h3 className="text-sm font-semibold text-slate-700 mb-3">Region</h3>
             <div className="space-y-1">
               <button
