@@ -124,86 +124,45 @@ export default function NewListingPage() {
     setError(null);
 
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error('Not authenticated');
+      // Convert image files to base64 for API route
+      const imagesPayload = await Promise.all(
+        images.map(async (file, i) => {
+          const buffer = await file.arrayBuffer();
+          const base64 = Buffer.from(buffer).toString('base64');
+          return {
+            name: file.name,
+            contentType: file.type,
+            base64,
+          };
+        })
+      );
 
-      // Get lister profile
-      const { data: lp, error: lpError } = await supabase
-        .from('lister_profiles')
-        .select('id')
-        .eq('user_id', user.id)
-        .single();
-
-      if (lpError || !lp) throw new Error('No lister profile found');
-
-      // Create listing
-      const { data: newListing, error: listingError } = await supabase
-        .from('listings')
-        .insert({
-          lister_profile_id: lp.id,
-          category_id: formData.category_id || null,
+      const res = await fetch('/api/listings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           title: formData.title,
           description: formData.description,
           hire_type: formData.hire_type,
-          status: 'active',
-          location_address: formData.location_address || null,
-          location_suburb: formData.location_suburb || null,
-          location_city: formData.location_city || null,
-          location_region: formData.location_region || null,
+          category_id: formData.category_id,
+          location_address: formData.location_address,
+          location_suburb: formData.location_suburb,
+          location_city: formData.location_city,
+          location_region: formData.location_region,
           deposit_amount_cents: Math.round(parseFloat(formData.deposit_amount || '0') * 100),
           instant_book: formData.instant_book,
-          rules: formData.rules || null,
-        })
-        .select('id')
-        .single();
+          rules: formData.rules,
+          hourly_rate_cents: Math.round(parseFloat(formData.hourly_rate || '0') * 100),
+          daily_rate_cents: Math.round(parseFloat(formData.daily_rate || '0') * 100),
+          weekly_rate_cents: Math.round(parseFloat(formData.weekly_rate || '0') * 100),
+          images: imagesPayload,
+        }),
+      });
 
-      if (listingError || !newListing) throw new Error(listingError?.message ?? 'Failed to create listing');
+      const data = await res.json();
 
-      // Add pricing rules
-      const pricingRules = [];
-      if (formData.hourly_rate) {
-        pricingRules.push({
-          listing_id: newListing.id,
-          period: 'hourly',
-          amount_cents: Math.round(parseFloat(formData.hourly_rate) * 100),
-        });
-      }
-      if (formData.daily_rate) {
-        pricingRules.push({
-          listing_id: newListing.id,
-          period: 'daily',
-          amount_cents: Math.round(parseFloat(formData.daily_rate) * 100),
-        });
-      }
-      if (formData.weekly_rate) {
-        pricingRules.push({
-          listing_id: newListing.id,
-          period: 'weekly',
-          amount_cents: Math.round(parseFloat(formData.weekly_rate) * 100),
-        });
-      }
-
-      if (pricingRules.length > 0) {
-        const { error: prError } = await supabase.from('pricing_rules').insert(pricingRules);
-        if (prError) console.error('Pricing rules error:', prError);
-      }
-
-      // Upload images
-      for (let i = 0; i < images.length; i++) {
-        const file = images[i];
-        const ext = file.name.split('.').pop() ?? 'jpg';
-        const path = `${lp.id}/${newListing.id}/${Date.now()}-${i}.${ext}`;
-        const { error: uploadError } = await supabase.storage
-          .from('listing-media')
-          .upload(path, file);
-
-        if (!uploadError) {
-          await supabase.from('listing_media').insert({
-            listing_id: newListing.id,
-            storage_path: path,
-            sort_order: i,
-          });
-        }
+      if (!res.ok) {
+        throw new Error(data.error ?? 'Something went wrong');
       }
 
       router.push('/lister/listings');

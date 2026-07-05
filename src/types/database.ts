@@ -81,6 +81,9 @@ export interface Database {
           search_vector: unknown;
           view_count: number;
           save_count: number;
+          hourly_rate_cents: number;
+          daily_rate_cents: number;
+          weekly_rate_cents: number;
           created_at: string;
           updated_at: string;
         };

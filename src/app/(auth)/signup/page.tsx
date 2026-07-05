@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,13 +10,10 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 
 export default function SignupPage() {
-  const router = useRouter();
-
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState<'renter' | 'lister'>('renter');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +30,6 @@ export default function SignupPage() {
       options: {
         data: {
           full_name: fullName,
-          role,
         },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
@@ -56,7 +51,6 @@ export default function SignupPage() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        queryParams: { role },
         redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
@@ -107,31 +101,6 @@ export default function SignupPage() {
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-
-        {/* Role selector */}
-        <div className="mb-6">
-          <Label className="mb-2 block">I want to…</Label>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { value: 'renter', label: 'Rent items', desc: 'Find gear to hire' },
-              { value: 'lister', label: 'List my gear', desc: 'Earn from my equipment' },
-            ].map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setRole(opt.value as 'renter' | 'lister')}
-                className={`rounded-xl border-2 p-3 text-left transition-all ${
-                  role === opt.value
-                    ? 'border-brand-500 bg-brand-50 text-brand-700'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                }`}
-              >
-                <span className="block text-sm font-semibold">{opt.label}</span>
-                <span className="block text-xs opacity-70">{opt.desc}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Google OAuth */}
         <Button

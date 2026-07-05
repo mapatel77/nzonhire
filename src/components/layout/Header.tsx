@@ -43,7 +43,7 @@ export function Header() {
   };
 
   const navLinks = [
-    { href: '/listings', label: 'Browse' },
+    { href: '/listings', label: 'All Listings' },
     { href: '/lister', label: 'List Your Gear' },
   ];
 
