@@ -50,5 +50,5 @@ supabase/.temp
 
 .claude/
 skills/
-claude.md
-spec.md
+.claude.md
+.spec.md

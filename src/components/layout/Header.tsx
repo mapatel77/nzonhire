@@ -44,6 +44,7 @@ export function Header() {
 
   const navLinks = [
     { href: '/listings', label: 'All Listings' },
+    { href: '/pricing', label: 'Pricing' },
     { href: '/lister', label: 'List Your Gear' },
   ];
 
